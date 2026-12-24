@@ -1,0 +1,11 @@
+{
+  "name": "paati-store",
+  "version": "1.0.0",
+  "description": "पाटी | Handcrafted Nameplates",
+  "type": "module",
+  "scripts": {
+    "start": "node src/server.js",
+    "seed": "node src/seed.js",
+    "test": "node --test tests/app.test.js"
+  }
+}
