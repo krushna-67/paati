@@ -10,4 +10,8 @@ backups/
 .env
 .env.*
 !.env.example
+.vercel/
+*.tsbuildinfo
+references/*
+!references/README.md
 .DS_Store
