@@ -53,7 +53,7 @@ export function SiteHeader() {
       </div>
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3.5">
         <Link href="/" className="flex items-center text-charcoal no-underline" aria-label={`${BRAND_NAME} Home`}>
-          <BrandLogo className="h-20 w-32 sm:h-24 sm:w-40 lg:h-28 lg:w-44" />
+          <BrandLogo className="h-12 w-20 sm:h-14 sm:w-24 lg:h-16 lg:w-28" />
         </Link>
 
         <nav className="hidden items-center gap-7 md:flex" aria-label="Primary">
