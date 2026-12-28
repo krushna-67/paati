@@ -48,10 +48,10 @@ export function SiteHeader() {
 
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-white/95 backdrop-blur-md">
-      <div className="bg-[#858b6b] px-4 py-2 text-center text-[10px] font-semibold uppercase tracking-[0.18em] text-white sm:text-xs">
+      <div className="hidden bg-[#858b6b] px-4 py-2 text-center text-[10px] font-semibold uppercase tracking-[0.18em] text-white sm:block sm:text-xs">
         Made to order in India · Personalised for your home
       </div>
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3.5">
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-2.5 sm:gap-4 sm:px-5 sm:py-3.5">
         <Link href="/" className="flex items-center text-charcoal no-underline" aria-label={`${BRAND_NAME} Home`}>
           <BrandLogo className="h-12 w-20 sm:h-14 sm:w-24 lg:h-16 lg:w-28" />
         </Link>
@@ -80,7 +80,7 @@ export function SiteHeader() {
         <div className="flex items-center gap-2.5">
           <Link
             href="/cart"
-            className="inline-flex items-center gap-2 rounded-full border border-border-strong bg-surface px-3.5 py-1.5 text-sm font-semibold text-charcoal transition-colors hover:border-accent hover:bg-ivory-deep"
+            className="inline-flex items-center gap-1.5 rounded-full border border-border-strong bg-surface px-2.5 py-1.5 text-xs font-semibold text-charcoal transition-colors hover:border-accent hover:bg-ivory-deep sm:gap-2 sm:px-3.5 sm:text-sm"
             aria-label="Enquiry list"
           >
             <MessageCircle className="h-4 w-4" aria-hidden="true" />
@@ -93,7 +93,7 @@ export function SiteHeader() {
           <button
             type="button"
             onClick={() => setMenuOpen((prev) => !prev)}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-border-strong bg-surface text-charcoal md:hidden"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-border-strong bg-surface text-charcoal md:hidden"
             aria-expanded={menuOpen}
             aria-controls="mobile-nav"
             aria-label="Toggle navigation menu"

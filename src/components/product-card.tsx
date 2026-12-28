@@ -29,8 +29,8 @@ export function ProductCard({ product }: { product: ProductDTO }) {
           </div>
         )}
       </Link>
-      <div className="flex flex-1 flex-col gap-2 p-4">
-        <div className="flex flex-wrap gap-1.5">
+      <div className="flex flex-1 flex-col gap-1.5 p-2.5 sm:gap-2 sm:p-4">
+        <div className="flex flex-wrap gap-1 sm:gap-1.5">
           <Badge>{product.productType}</Badge>
           {product.discountPercentage > 0 && (
             <Badge variant="accent">{product.discountPercentage}% off</Badge>
@@ -38,13 +38,13 @@ export function ProductCard({ product }: { product: ProductDTO }) {
         </div>
         <Link
           href={`/product/${product.id}`}
-          className="font-serif text-lg font-bold text-charcoal hover:text-accent"
+          className="line-clamp-2 font-serif text-sm font-bold leading-snug text-charcoal hover:text-accent sm:text-lg"
         >
           {product.name}
         </Link>
-        {specs && <p className="text-xs text-muted">{specs}</p>}
-        <div className="mt-auto flex flex-wrap items-baseline gap-2 pt-2">
-          <span className="text-lg font-bold text-charcoal">{formatINR(finalPrice)}</span>
+        {specs && <p className="line-clamp-1 text-[10px] text-muted sm:text-xs">{specs}</p>}
+        <div className="mt-auto flex flex-wrap items-baseline gap-1.5 pt-1.5 sm:gap-2 sm:pt-2">
+          <span className="text-sm font-bold text-charcoal sm:text-lg">{formatINR(finalPrice)}</span>
           {product.discountPercentage > 0 && (
             <span className="text-sm text-muted line-through">{formatINR(product.sellingPrice)}</span>
           )}

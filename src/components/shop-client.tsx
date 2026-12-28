@@ -65,11 +65,11 @@ export function ShopClient() {
   return (
     <div>
       <form
-        className="mb-8 grid grid-cols-1 gap-4 rounded-xl border border-border bg-surface p-4 md:grid-cols-4 md:items-end"
+        className="mb-6 grid grid-cols-2 gap-3 rounded-xl border border-border bg-surface p-3 sm:mb-8 sm:grid-cols-2 sm:gap-4 sm:p-4 md:grid-cols-4 md:items-end"
         role="search"
         onSubmit={(e) => e.preventDefault()}
       >
-        <div className="flex flex-col gap-1.5">
+        <div className="col-span-2 flex flex-col gap-1.5 md:col-span-1">
           <label htmlFor="shop-search" className="text-xs font-semibold text-charcoal-soft">
             Search
           </label>
@@ -179,7 +179,7 @@ export function ShopClient() {
       ) : (
         <>
           <p className="mb-4 text-sm text-muted">Showing {products.length} handcrafted nameplate(s)</p>
-          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-3">
             {products.map((p) => (
               <ProductCard key={p.id} product={p} />
             ))}
