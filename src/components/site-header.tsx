@@ -47,16 +47,13 @@ export function SiteHeader() {
   }, [pathname]);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-border bg-ivory/95 backdrop-blur-md">
+    <header className="sticky top-0 z-40 border-b border-border bg-white/95 backdrop-blur-md">
       <div className="bg-[#858b6b] px-4 py-2 text-center text-[10px] font-semibold uppercase tracking-[0.18em] text-white sm:text-xs">
         Made to order in India · Personalised for your home
       </div>
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3.5">
-        <Link href="/" className="flex items-baseline gap-2.5 text-charcoal no-underline" aria-label={`${BRAND_NAME} Home`}>
-          <BrandLogo className="text-4xl text-accent" />
-          <span className="hidden text-xs font-medium tracking-wider text-muted sm:inline">
-            Handcrafted Nameplates
-          </span>
+        <Link href="/" className="flex items-center text-charcoal no-underline" aria-label={`${BRAND_NAME} Home`}>
+          <BrandLogo className="h-20 w-32 sm:h-24 sm:w-40 lg:h-28 lg:w-44" />
         </Link>
 
         <nav className="hidden items-center gap-7 md:flex" aria-label="Primary">
