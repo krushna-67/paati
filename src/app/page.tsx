@@ -20,36 +20,33 @@ export default async function HomePage() {
     <>
       <section className="px-5 py-8 md:py-10">
         <div
-          className="mx-auto max-w-7xl overflow-hidden rounded-lg border border-border bg-cover bg-[position:58%_center] shadow-sm lg:aspect-[16/7] lg:bg-[length:118%_auto] lg:bg-[position:62%_center]"
+          className="mx-auto max-w-7xl overflow-hidden rounded-lg border border-border bg-cover bg-[position:45%_center] shadow-sm lg:aspect-[16/7] lg:bg-[length:126%_auto] lg:bg-[position:74%_10%]"
           style={{
             backgroundImage:
               "linear-gradient(90deg, rgba(250,246,239,.04) 0%, rgba(250,246,239,.12) 48%, rgba(250,246,239,.94) 72%, rgba(250,246,239,.98) 100%), url('/images/file_000000009bbc92119ae2d83f76747c7e.png')"
           }}
         >
-        <div className="mx-auto grid min-h-[30rem] max-w-6xl grid-cols-1 items-center gap-12 px-5 sm:px-8 lg:h-full lg:min-h-0 lg:grid-cols-12">
-          <div className="rounded-2xl bg-ivory/85 p-6 shadow-sm backdrop-blur-sm sm:p-8 lg:col-span-6 lg:col-start-7 lg:bg-transparent lg:p-0 lg:shadow-none lg:backdrop-blur-none">
-            <h1 className="mb-3 font-sans text-7xl font-bold leading-none tracking-wide text-accent md:text-8xl">
-              पाटी
-            </h1>
-            <p className="max-w-lg font-serif text-xl font-semibold leading-snug text-charcoal md:text-2xl">
-              The last thing you put. The first thing they see.
-            </p>
-            <div className="mt-7 flex flex-wrap gap-3">
-              <Link
-                href="/shop"
-                className="inline-flex rounded-md bg-accent px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-accent-hover"
-              >
-                Shop Nameplates
-              </Link>
-              <Link
-                href="/about"
-                className="inline-flex rounded-md border border-border-strong bg-surface px-6 py-3 text-sm font-semibold text-charcoal transition-colors hover:bg-ivory-deep"
-              >
-                Our Craft Story
-              </Link>
+          <div className="mx-auto grid min-h-[30rem] max-w-6xl grid-cols-1 items-center gap-12 px-5 sm:px-8 lg:h-full lg:min-h-0 lg:grid-cols-12">
+            <div className="rounded-2xl bg-ivory/85 p-6 shadow-sm backdrop-blur-sm sm:p-8 lg:col-span-6 lg:col-start-7 lg:bg-transparent lg:p-0 lg:shadow-none lg:backdrop-blur-none">
+              <h1 className="max-w-lg font-sans text-3xl font-semibold leading-tight tracking-tight text-charcoal md:text-5xl">
+                The last thing you put. The first thing they see.
+              </h1>
+              <div className="mt-7 flex flex-wrap gap-3">
+                <Link
+                  href="/shop"
+                  className="inline-flex rounded-md bg-accent px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-accent-hover"
+                >
+                  Shop Nameplates
+                </Link>
+                <Link
+                  href="/about"
+                  className="inline-flex rounded-md border border-border-strong bg-surface px-6 py-3 text-sm font-semibold text-charcoal transition-colors hover:bg-ivory-deep"
+                >
+                  Our Craft Story
+                </Link>
+              </div>
             </div>
           </div>
-        </div>
         </div>
       </section>
 

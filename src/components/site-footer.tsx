@@ -1,12 +1,15 @@
 import Link from "next/link";
 import { BRAND_NAME } from "@/lib/config";
+import { BrandLogo } from "@/components/brand-logo";
 
 export function SiteFooter() {
   return (
     <footer className="mt-auto border-t border-[#2e2924] bg-charcoal text-[#dcd4c8]">
       <div className="mx-auto grid max-w-6xl grid-cols-1 gap-8 px-5 py-12 sm:grid-cols-3">
         <div>
-          <div className="mb-2 text-3xl font-bold text-[#f3e6cf]">{BRAND_NAME}</div>
+          <div className="mb-2">
+            <BrandLogo className="text-4xl text-[#f3e6cf]" />
+          </div>
           <p className="max-w-xs text-sm text-[#c8bfb2]">
             Handcrafted Indian nameplates made to order with enduring natural materials and thoughtful Devanagari and Latin lettering.
           </p>

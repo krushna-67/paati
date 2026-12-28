@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 import { Menu, X, MessageCircle } from "lucide-react";
 import { BRAND_NAME } from "@/lib/config";
 import { cn } from "@/lib/utils";
+import { BrandLogo } from "@/components/brand-logo";
 
 const NAV_LINKS = [
   { href: "/", label: "Home" },
@@ -52,7 +53,7 @@ export function SiteHeader() {
       </div>
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3.5">
         <Link href="/" className="flex items-baseline gap-2.5 text-charcoal no-underline" aria-label={`${BRAND_NAME} Home`}>
-          <span className="text-3xl font-bold leading-none text-accent">{BRAND_NAME}</span>
+          <BrandLogo className="text-4xl text-accent" />
           <span className="hidden text-xs font-medium tracking-wider text-muted sm:inline">
             Handcrafted Nameplates
           </span>
