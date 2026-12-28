@@ -9,7 +9,7 @@ export function ProductCard({ product }: { product: ProductDTO }) {
   const specs = [product.material, product.finish].filter(Boolean).join(" · ");
 
   return (
-    <article className="group flex flex-col overflow-hidden rounded-md border border-border bg-surface transition-all hover:-translate-y-0.5 hover:shadow-md">
+    <article className="window-top-card group flex flex-col overflow-hidden border border-border bg-surface transition-all hover:-translate-y-0.5 hover:shadow-md">
       <Link
         href={`/product/${product.id}`}
         className="block aspect-[4/3] overflow-hidden bg-ivory-deep"

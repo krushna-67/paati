@@ -20,7 +20,7 @@ export default async function HomePage() {
     <>
       <section className="px-5 py-8 md:py-10">
         <div
-          className="mx-auto max-w-7xl overflow-hidden rounded-lg border border-border bg-cover bg-[position:45%_center] shadow-sm lg:aspect-[16/7] lg:bg-[length:126%_auto] lg:bg-[position:74%_10%]"
+          className="mx-auto max-w-7xl overflow-hidden rounded-lg border border-border bg-cover bg-[position:45%_center] shadow-sm lg:aspect-[16/7] lg:bg-[length:126%_auto] lg:bg-[position:74%_15%]"
           style={{
             backgroundImage:
               "linear-gradient(90deg, rgba(250,246,239,.04) 0%, rgba(250,246,239,.12) 48%, rgba(250,246,239,.94) 72%, rgba(250,246,239,.98) 100%), url('/images/file_000000009bbc92119ae2d83f76747c7e.png')"
