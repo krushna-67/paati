@@ -27,13 +27,3 @@ body {
   color: var(--color-charcoal);
   font-family: var(--font-sans);
 }
-
-.window-top-card {
-  border-radius: 50% 50% 0 0 / 35% 35% 0 0;
-}
-
-@media (max-width: 639px) {
-  .window-top-card {
-    border-radius: 50% 50% 0 0 / 24% 24% 0 0;
-  }
-}

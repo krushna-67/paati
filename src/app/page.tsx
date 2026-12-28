@@ -79,8 +79,8 @@ export default async function HomePage() {
             </div>
           ) : (
             <div className="grid grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-3">
-              {featured.map((p) => (
-                <CatalogueReveal key={p.id}>
+              {featured.map((p, index) => (
+                <CatalogueReveal key={p.id} index={index}>
                   <ProductCard product={p} />
                 </CatalogueReveal>
               ))}

@@ -2,7 +2,13 @@
 
 import { useEffect, useRef, useState } from "react";
 
-export function CatalogueReveal({ children }: { children: React.ReactNode }) {
+export function CatalogueReveal({
+  children,
+  index = 0
+}: {
+  children: React.ReactNode;
+  index?: number;
+}) {
   const elementRef = useRef<HTMLDivElement>(null);
   const [animationReady, setAnimationReady] = useState(false);
   const [visible, setVisible] = useState(false);
@@ -35,8 +41,9 @@ export function CatalogueReveal({ children }: { children: React.ReactNode }) {
   return (
     <div
       ref={elementRef}
-      className={`transition-[opacity,transform] duration-700 ease-out motion-reduce:transform-none motion-reduce:transition-none ${
-        hidden ? "translate-y-6 opacity-0" : "translate-y-0 opacity-100"
+      style={{ transitionDelay: visible ? `${Math.min(index, 6) * 70}ms` : "0ms" }}
+      className={`origin-bottom transition-[opacity,transform] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transform-none motion-reduce:transition-none ${
+        hidden ? "translate-y-7 scale-[0.88] opacity-0" : "translate-y-0 scale-100 opacity-100"
       }`}
     >
       {children}

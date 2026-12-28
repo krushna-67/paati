@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import type { ProductDTO } from "@/lib/storefront";
 import { ProductCard } from "@/components/product-card";
+import { CatalogueReveal } from "@/components/catalogue-reveal";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 
@@ -180,8 +181,10 @@ export function ShopClient() {
         <>
           <p className="mb-4 text-sm text-muted">Showing {products.length} handcrafted nameplate(s)</p>
           <div className="grid grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-3">
-            {products.map((p) => (
-              <ProductCard key={p.id} product={p} />
+            {products.map((p, index) => (
+              <CatalogueReveal key={p.id} index={index}>
+                <ProductCard product={p} />
+              </CatalogueReveal>
             ))}
           </div>
         </>
