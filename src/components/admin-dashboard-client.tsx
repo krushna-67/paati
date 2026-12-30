@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import type { ProductDTO } from "@/lib/storefront";
 import { formatINR, safeImageUrl } from "@/lib/utils";
@@ -50,6 +50,9 @@ export function AdminDashboardClient({
   const [seoTitle, setSeoTitle] = useState("");
   const [seoDescription, setSeoDescription] = useState("");
   const [images, setImages] = useState<Array<{ url: string; altText: string }>>([{ url: "", altText: "" }]);
+  const [uploadingImages, setUploadingImages] = useState(false);
+  const [imageDropActive, setImageDropActive] = useState(false);
+  const imageInputRef = useRef<HTMLInputElement>(null);
 
   async function refresh() {
     const [sRes, pRes] = await Promise.all([
@@ -105,6 +108,79 @@ export function AdminDashboardClient({
     setImages(p.images.length > 0 ? p.images.map((i) => ({ url: i.url, altText: i.altText })) : [{ url: "", altText: "" }]);
     setError("");
     setShowForm(true);
+  }
+
+  async function uploadProductImages(files: File[]) {
+    const acceptedFiles = files.filter((file) => {
+      if (!["image/jpeg", "image/png", "image/webp", "image/avif"].includes(file.type)) {
+        setError(`${file.name}: choose a JPG, PNG, WebP, or AVIF image.`);
+        return false;
+      }
+      if (file.size > 10 * 1024 * 1024) {
+        setError(`${file.name}: the maximum image size is 10 MB.`);
+        return false;
+      }
+      return true;
+    });
+    if (acceptedFiles.length === 0) return;
+
+    setError("");
+    setUploadingImages(true);
+    const uploadedImages: Array<{ url: string; altText: string }> = [];
+    const failedUploads: string[] = [];
+
+    for (const file of acceptedFiles) {
+      let uploadStage = "requesting a local upload signature";
+      try {
+        const signResponse = await fetch("/api/admin/uploads/cloudinary/sign", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: "{}"
+        });
+        const signed = (await signResponse.json()) as {
+          cloudName?: string;
+          apiKey?: string;
+          folder?: string;
+          timestamp?: number;
+          signature?: string;
+          error?: string;
+        };
+        if (!signResponse.ok || !signed.cloudName || !signed.apiKey || !signed.folder || !signed.timestamp || !signed.signature) {
+          throw new Error(signed.error || "Unable to prepare the image upload.");
+        }
+
+        uploadStage = "sending the image to Cloudinary";
+        const formData = new FormData();
+        formData.set("file", file);
+        formData.set("api_key", signed.apiKey);
+        formData.set("folder", signed.folder);
+        formData.set("timestamp", String(signed.timestamp));
+        formData.set("signature", signed.signature);
+
+        const uploadResponse = await fetch(
+          `https://api.cloudinary.com/v1_1/${encodeURIComponent(signed.cloudName)}/image/upload`,
+          { method: "POST", body: formData }
+        );
+        const uploaded = (await uploadResponse.json()) as {
+          secure_url?: string;
+          error?: { message?: string };
+        };
+        if (!uploadResponse.ok || !uploaded.secure_url) {
+          throw new Error(uploaded.error?.message || "Cloudinary could not upload this image.");
+        }
+        uploadedImages.push({ url: uploaded.secure_url, altText: "" });
+      } catch (uploadError) {
+        failedUploads.push(
+          `${file.name}: failed while ${uploadStage}${uploadError instanceof Error ? ` (${uploadError.message})` : "."}`
+        );
+      }
+    }
+
+    if (uploadedImages.length > 0) {
+      setImages((current) => [...current.filter((image) => image.url.trim()), ...uploadedImages]);
+    }
+    if (failedUploads.length > 0) setError(failedUploads.join(" "));
+    setUploadingImages(false);
   }
 
   async function handleSave(e: React.FormEvent) {
@@ -278,6 +354,47 @@ export function AdminDashboardClient({
             </div>
             <div>
               <label className="mb-1 block text-xs font-semibold">Product Photos *</label>
+              <div
+                onDragOver={(event) => {
+                  event.preventDefault();
+                  setImageDropActive(true);
+                }}
+                onDragLeave={(event) => {
+                  if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setImageDropActive(false);
+                }}
+                onDrop={(event) => {
+                  event.preventDefault();
+                  setImageDropActive(false);
+                  void uploadProductImages(Array.from(event.dataTransfer.files));
+                }}
+                className={`mb-3 rounded-lg border border-dashed p-4 text-center transition-colors ${
+                  imageDropActive ? "border-accent bg-ivory-deep" : "border-border-strong bg-ivory/50"
+                }`}
+              >
+                <p className="text-sm font-semibold text-charcoal">Drop product photos here</p>
+                <p className="mt-1 text-xs text-muted">JPG, PNG, WebP, or AVIF · up to 10 MB each</p>
+                <input
+                  ref={imageInputRef}
+                  type="file"
+                  accept="image/jpeg,image/png,image/webp,image/avif"
+                  multiple
+                  className="sr-only"
+                  onChange={(event) => {
+                    if (event.currentTarget.files) void uploadProductImages(Array.from(event.currentTarget.files));
+                    event.currentTarget.value = "";
+                  }}
+                />
+                <Button
+                  type="button"
+                  variant="secondary"
+                  size="sm"
+                  className="mt-3"
+                  disabled={uploadingImages}
+                  onClick={() => imageInputRef.current?.click()}
+                >
+                  {uploadingImages ? "Uploading photos…" : "Choose photos from device"}
+                </Button>
+              </div>
               <div className="space-y-2">
                 {images.map((img, idx) => (
                   <div key={idx} className="flex items-center gap-2">
@@ -342,7 +459,7 @@ export function AdminDashboardClient({
               </Button>
             </div>
             <div className="flex gap-2.5">
-              <Button type="submit">Save Product</Button>
+              <Button type="submit" disabled={uploadingImages}>Save Product</Button>
               <Button type="button" variant="secondary" onClick={() => setShowForm(false)}>Cancel</Button>
             </div>
           </form>
