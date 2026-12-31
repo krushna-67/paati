@@ -5,39 +5,31 @@ import { CategoryShowcase } from "@/components/category-showcase";
 export default function HomePage() {
   return (
     <>
-      <section className="px-0 py-0">
-        <div
-          className="relative mx-auto min-h-[28rem] overflow-hidden bg-cover bg-no-repeat bg-[position:75%_22%] sm:min-h-[34rem] lg:aspect-[16/5] lg:min-h-0 lg:bg-[length:auto_120%] lg:bg-[position:0%_40%]"
-          style={{
-            backgroundImage:
-              "linear-gradient(90deg, rgba(248,246,240,.04) 0%, rgba(248,246,240,.08) 42%, rgba(248,246,240,.78) 68%, rgba(248,246,240,.96) 100%), url('/images/file_000000009bbc92119ae2d83f76747c7e.png')"
-          }}
-        >
-          <div className="relative mx-auto grid min-h-[28rem] max-w-7xl grid-cols-1 items-center px-5 py-8 sm:min-h-[34rem] sm:px-10 lg:h-full lg:min-h-0 lg:grid-cols-12 lg:px-12 lg:py-12">
-            <div className="max-w-xl rounded-lg bg-ivory/90 p-5 shadow-sm backdrop-blur-sm sm:p-8 lg:col-span-4 lg:col-start-9 lg:rounded-none lg:bg-transparent lg:p-0 lg:shadow-none lg:backdrop-blur-none">
-              <p className="mb-4 text-[10px] font-semibold uppercase tracking-[0.24em] text-brass sm:text-xs">Made for the threshold</p>
-              <h1 className="max-w-lg font-serif text-3xl font-medium leading-[1.12] tracking-tight text-charcoal sm:text-4xl md:text-5xl">
-                The last thing you put. The first thing they see.
+      <section className="bg-[#fbf4eb]">
+        <div className="mx-auto grid max-w-[90rem] grid-cols-1 lg:min-h-[38rem] lg:grid-cols-[minmax(19rem,0.9fr)_minmax(0,1.2fr)]">
+          <div className="order-2 flex items-center px-6 py-10 sm:px-10 sm:py-14 lg:order-1 lg:px-16 lg:py-16">
+            <div className="max-w-xl">
+              <span aria-hidden="true" className="mb-5 block h-px w-12 bg-brand-brown" />
+              <h1 className="font-serif text-3xl font-medium leading-[1.12] tracking-[0.01em] text-charcoal sm:text-4xl lg:text-[3.35rem]">
+                The last thing you put, and the first thing they see.
               </h1>
               <p className="mt-4 max-w-md text-sm leading-relaxed text-charcoal-soft sm:text-base">
-                A nameplate that makes coming home feel like yours.
+                Handcrafted nameplates for your home.
               </p>
-              <div className="mt-5 flex flex-wrap items-center gap-2.5 sm:mt-7 sm:gap-3">
-                <Link
-                  href="/shop"
-                  className="inline-flex rounded-sm bg-accent px-5 py-3 text-xs font-semibold uppercase tracking-[0.1em] text-white transition-colors hover:bg-accent-hover sm:px-7 sm:py-3.5 sm:text-sm"
-                >
-                  Shop Nameplates
-                </Link>
-                <Link
-                  href="/about"
-                  className="hidden rounded-sm border border-border-strong bg-surface/70 px-6 py-3 text-sm font-semibold text-charcoal transition-colors hover:bg-ivory-deep sm:inline-flex"
-                >
-                  Our Craft Story
-                </Link>
-              </div>
+              <Link
+                href="/shop"
+                className="mt-6 inline-flex items-center gap-3 rounded-sm bg-brand-brown px-5 py-3 text-xs font-medium tracking-[0.04em] text-white transition-colors hover:bg-[#4b3325] sm:mt-8 sm:px-6 sm:py-3.5 sm:text-sm"
+              >
+                Explore Products <span aria-hidden="true">→</span>
+              </Link>
             </div>
           </div>
+          <div
+            role="img"
+            aria-label="A handcrafted planter nameplate mounted beside a home entrance"
+            className="order-1 h-[20rem] bg-cover bg-[position:38%_center] sm:h-[27rem] lg:order-2 lg:h-full lg:min-h-[38rem] lg:rounded-bl-[8rem]"
+            style={{ backgroundImage: "url('/images/file_000000009bbc92119ae2d83f76747c7e.png')" }}
+          />
         </div>
       </section>
 
