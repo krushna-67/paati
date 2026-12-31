@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import type { ProductDTO } from "@/lib/storefront";
 import { formatINR, safeImageUrl } from "@/lib/utils";
@@ -59,6 +59,13 @@ export function AdminDashboardClient({
   const [uploadingImages, setUploadingImages] = useState(false);
   const [imageDropActive, setImageDropActive] = useState(false);
   const imageInputRef = useRef<HTMLInputElement>(null);
+  const productFormRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    if (showForm) {
+      productFormRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  }, [showForm, editingId]);
 
   async function refresh() {
     const [sRes, pRes, cRes] = await Promise.all([
@@ -323,7 +330,7 @@ export function AdminDashboardClient({
       )}
 
       {showForm && (
-        <section className="rounded-xl border border-border bg-surface p-6">
+        <section ref={productFormRef} className="scroll-mt-24 rounded-xl border border-border bg-surface p-6">
           <h2 className="mb-4 font-serif text-xl font-bold">
             {editingId ? `Edit Product #${editingId}` : "Add Product"}
           </h2>
