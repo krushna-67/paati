@@ -21,6 +21,7 @@ export function SiteHeader() {
   const [productsOpen, setProductsOpen] = useState(false);
   const [categories, setCategories] = useState<string[]>([...PRODUCT_CATEGORIES]);
   const [cartCount, setCartCount] = useState(0);
+  const [cartLoading, setCartLoading] = useState(true);
 
   useEffect(() => {
     let active = true;
@@ -52,6 +53,8 @@ export function SiteHeader() {
         if (active) setCartCount(data.cart?.itemCount ?? 0);
       } catch {
         // Non-fatal
+      } finally {
+        if (active) setCartLoading(false);
       }
     };
     loadCartCount();
@@ -97,7 +100,7 @@ export function SiteHeader() {
             href="/"
             aria-current={pathname === "/" ? "page" : undefined}
             className={cn(
-              "border-b-2 py-1 font-serif text-sm font-medium transition-colors",
+              "border-b-2 py-1 font-serif text-xs font-medium uppercase tracking-[0.1em] transition-colors",
               pathname === "/" ? "border-accent text-accent" : "border-transparent text-charcoal-soft hover:border-accent hover:text-accent"
             )}
           >
@@ -113,7 +116,7 @@ export function SiteHeader() {
                 if (event.key === "Escape") setProductsOpen(false);
               }}
               className={cn(
-                "inline-flex items-center gap-1 border-b-2 py-1 font-serif text-sm font-medium transition-colors",
+                "inline-flex items-center gap-1 border-b-2 py-1 font-serif text-xs font-medium uppercase tracking-[0.1em] transition-colors",
                 pathname.startsWith("/shop") || productsOpen ? "border-accent text-accent" : "border-transparent text-charcoal-soft hover:border-accent hover:text-accent"
               )}
             >
@@ -144,7 +147,7 @@ export function SiteHeader() {
                 href={link.href}
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                "border-b-2 py-1 font-serif text-sm font-medium transition-colors",
+                "border-b-2 py-1 font-serif text-xs font-medium uppercase tracking-[0.1em] transition-colors",
                   active
                     ? "border-accent text-accent"
                     : "border-transparent text-charcoal-soft hover:border-accent hover:text-accent"
@@ -165,7 +168,7 @@ export function SiteHeader() {
             <MessageCircle className="h-4 w-4" aria-hidden="true" />
             <span className="hidden sm:inline">Enquiry List</span>
             <span className="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-accent px-1.5 text-xs font-bold text-white">
-              {cartCount}
+              {cartLoading ? <span aria-hidden="true" className="inline-block h-3 w-3 animate-spin rounded-full border border-white/80 border-t-transparent" /> : cartCount}
             </span>
           </Link>
 
@@ -185,8 +188,8 @@ export function SiteHeader() {
       {menuOpen && (
         <nav id="mobile-nav" className="border-t border-border bg-surface px-5 py-3 md:hidden" aria-label="Mobile">
           <div className="flex flex-col">
-            <Link href="/" onClick={() => setMenuOpen(false)} className="border-b border-ivory-deep py-3 text-sm font-medium text-charcoal">Home</Link>
-            <Link href="/shop" onClick={() => setMenuOpen(false)} className="border-b border-ivory-deep py-3 text-sm font-medium text-charcoal">
+            <Link href="/" onClick={() => setMenuOpen(false)} className="border-b border-ivory-deep py-3 text-xs font-medium uppercase tracking-[0.1em] text-charcoal">Home</Link>
+            <Link href="/shop" onClick={() => setMenuOpen(false)} className="border-b border-ivory-deep py-3 text-xs font-medium uppercase tracking-[0.1em] text-charcoal">
               Products
             </Link>
             {categories.map((category) => (
@@ -204,7 +207,7 @@ export function SiteHeader() {
                 key={link.href}
                 href={link.href}
                 onClick={() => setMenuOpen(false)}
-                className="border-b border-ivory-deep py-3 text-sm font-medium text-charcoal"
+                className="border-b border-ivory-deep py-3 text-xs font-medium uppercase tracking-[0.1em] text-charcoal"
               >
                 {link.label}
               </Link>
@@ -212,7 +215,7 @@ export function SiteHeader() {
             <Link
               href="/cart"
               onClick={() => setMenuOpen(false)}
-              className="py-3 text-sm font-medium text-charcoal"
+              className="py-3 text-xs font-medium uppercase tracking-[0.1em] text-charcoal"
             >
               Enquiry List ({cartCount})
             </Link>

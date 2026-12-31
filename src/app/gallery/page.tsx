@@ -19,17 +19,17 @@ export default async function GalleryPage() {
 
   return (
     <div className="bg-ivory">
-      <section className="mx-auto max-w-none px-4 pb-8 pt-10 sm:px-6 sm:pb-10 sm:pt-14 lg:px-9">
+      <section className="mx-auto max-w-7xl px-5 pb-8 pt-12 sm:px-8 sm:pb-10 sm:pt-16 lg:px-12">
         <span className="mb-2 inline-block text-[10px] font-semibold uppercase tracking-[0.2em] text-brass sm:text-xs">
           Made for your doorway
         </span>
-        <h1 className="font-serif text-3xl font-medium sm:text-4xl">The gallery</h1>
+        <h1 className="font-serif text-3xl font-normal sm:text-4xl">The gallery</h1>
         <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted sm:text-base">
           A closer look at the details, colours, and lettering that make every nameplate feel personal.
         </p>
       </section>
       {products.length === 0 ? (
-        <section className="px-4 pb-16 sm:px-6 lg:px-9">
+        <section className="mx-auto max-w-7xl px-5 pb-16 sm:px-8 lg:px-12">
           <div className="border border-border bg-surface px-6 py-14 text-center">
             <h2 className="font-serif text-xl font-medium">The gallery is taking shape.</h2>
             <p className="mx-auto mt-2 max-w-md text-sm text-muted">Published nameplates will appear here as they are added to the collection.</p>
@@ -39,26 +39,27 @@ export default async function GalleryPage() {
           </div>
         </section>
       ) : (
-        <section aria-label="All published nameplates" className="mx-auto grid max-w-none auto-rows-[11rem] grid-cols-2 gap-2 px-2 pb-12 sm:auto-rows-[14rem] sm:gap-3 sm:px-3 sm:pb-16 lg:auto-rows-[17rem] lg:grid-cols-4 lg:gap-4 lg:px-4">
-          {products.map((product, index) => (
+        <section aria-label="All published nameplates" className="mx-auto grid max-w-7xl grid-cols-1 gap-x-5 gap-y-8 px-5 pb-16 sm:grid-cols-2 sm:gap-x-6 sm:gap-y-10 sm:px-8 lg:grid-cols-3 lg:gap-x-8 lg:gap-y-12 lg:px-12">
+          {products.map((product) => (
             <Link
               key={product.id}
               href={`/product/${product.id}`}
               aria-label={`${product.name}, ${product.category}`}
-              className={`group relative isolate flex overflow-hidden bg-ivory-deep ${index % 5 === 1 || index % 7 === 4 ? "row-span-2" : ""}`}
+              className="group block min-w-0"
             >
-              <span
-                aria-hidden="true"
-                className="absolute inset-0 -z-10 bg-cover bg-center transition-transform duration-500 group-hover:scale-105"
-                style={{ backgroundImage: `url("${product.images[0]?.url || "/images/file_000000009bbc92119ae2d83f76747c7e.png"}")` }}
-              />
-              <span className="absolute inset-0 -z-10 bg-gradient-to-t from-black/80 via-black/10 to-transparent" />
-              <span className="absolute left-3 top-3 max-w-[calc(100%-1.5rem)] bg-surface/90 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-charcoal sm:left-4 sm:top-4 sm:text-xs">
-                {product.category}
+              <span className="relative block aspect-[4/3] overflow-hidden bg-ivory-deep">
+                <span
+                  aria-hidden="true"
+                  className="absolute inset-0 bg-cover bg-center transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                  style={{ backgroundImage: `url("${product.images[0]?.url || "/images/file_000000009bbc92119ae2d83f76747c7e.png"}")` }}
+                />
               </span>
-              <span className="mt-auto flex w-full items-end justify-between gap-2 p-3 text-white sm:p-4">
-                <span className="line-clamp-2 font-serif text-sm sm:text-base">{product.name}</span>
-                <span aria-hidden="true" className="shrink-0 text-lg">↗</span>
+              <span className="flex items-start justify-between gap-3 pt-3">
+                <span className="min-w-0">
+                  <span className="mb-1 block text-[10px] font-medium uppercase tracking-[0.14em] text-brass">{product.category}</span>
+                  <span className="block line-clamp-2 font-serif text-sm font-normal text-charcoal sm:text-base">{product.name}</span>
+                </span>
+                <span aria-hidden="true" className="mt-1 shrink-0 text-sm text-muted transition-transform group-hover:translate-x-1">↗</span>
               </span>
             </Link>
           ))}
