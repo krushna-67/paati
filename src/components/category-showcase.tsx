@@ -25,7 +25,7 @@ export function CategoryShowcase() {
 
   return (
     <section className="grid grid-cols-1 bg-[#f3f0e9] lg:min-h-[48rem] lg:grid-cols-[minmax(21rem,0.9fr)_minmax(0,1.45fr)]">
-      <div className="order-2 min-w-0 px-5 pb-8 pt-5 sm:px-8 sm:pb-10 lg:order-1 lg:px-10 lg:pb-12 lg:pt-12">
+      <div className="order-2 min-w-0 px-5 pb-8 pt-5 sm:px-8 sm:pb-10 lg:order-1 lg:px-10 lg:pb-12 lg:pt-[8.2rem]">
         <div className="category-scroll h-[19rem] space-y-5 overflow-y-auto overscroll-contain pr-2 sm:h-[23rem] sm:space-y-6 lg:h-[42rem]">
           {categories.map((category, index) => {
             const selected = activeCategory === category;
@@ -58,7 +58,7 @@ export function CategoryShowcase() {
 
       <div className="order-1 min-w-0 px-5 pt-8 sm:px-8 sm:pt-10 lg:order-2 lg:px-10 lg:pt-10">
         <h2 className="mb-5 font-display text-4xl font-normal leading-[1.05] tracking-[-0.035em] text-charcoal sm:mb-7 sm:text-5xl lg:text-6xl">
-          Shop by <span className="italic text-[#704b35]">category</span>
+          Shop by <span className="italic text-brand-brown">category</span>
         </h2>
         <div className="relative aspect-[6/5] min-h-[24rem] overflow-hidden bg-charcoal sm:min-h-[30rem] lg:aspect-auto lg:h-[42rem] lg:min-h-0">
           <div

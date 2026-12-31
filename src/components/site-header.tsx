@@ -69,7 +69,7 @@ export function SiteHeader() {
 
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-white/95 backdrop-blur-md">
-      <div className="hidden bg-[#704b35] px-4 py-2 text-center text-[10px] font-semibold uppercase tracking-[0.18em] text-white sm:block sm:text-xs">
+      <div className="hidden bg-brand-brown px-4 py-2 text-center text-[10px] font-semibold uppercase tracking-[0.18em] text-white sm:block sm:text-xs">
         Made to order in India · Personalised for your home
       </div>
       <div className="mx-auto flex max-w-none items-center justify-between gap-3 px-4 py-2.5 sm:gap-4 sm:px-6 sm:py-3.5 lg:px-10">

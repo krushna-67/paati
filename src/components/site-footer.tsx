@@ -3,7 +3,7 @@ import { BRAND_NAME } from "@/lib/config";
 
 export function SiteFooter() {
   return (
-    <footer className="mt-auto border-t border-[#2e2924] bg-charcoal text-[#dcd4c8]">
+    <footer className="mt-auto border-t border-brand-brown bg-brand-brown text-[#dcd4c8]">
       <div className="mx-auto grid max-w-6xl grid-cols-1 gap-8 px-5 py-12 sm:grid-cols-3">
         <div>
           <div className="mb-2 font-sans text-4xl font-bold leading-none tracking-[-0.075em] text-[#f3e6cf]">

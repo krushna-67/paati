@@ -103,7 +103,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="bg-charcoal py-10 sm:py-16 text-ivory">
+      <section className="bg-brand-brown py-10 text-ivory sm:py-16">
         <div className="mx-auto max-w-6xl px-4 sm:px-5">
           <span className="mb-2 inline-block text-xs font-bold uppercase tracking-[0.14em] text-[#d6b173]">
             Craftsmanship
