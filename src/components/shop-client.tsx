@@ -66,7 +66,7 @@ export function ShopClient() {
   return (
     <div>
       <form
-        className="mb-6 grid grid-cols-2 gap-3 rounded-xl border border-border bg-surface p-3 sm:mb-8 sm:grid-cols-2 sm:gap-4 sm:p-4 md:grid-cols-4 md:items-end"
+        className="mb-6 grid grid-cols-2 gap-x-3 gap-y-3 border-b border-border pb-5 sm:mb-7 sm:gap-x-5 md:grid-cols-4 md:items-end"
         role="search"
         onSubmit={(e) => e.preventDefault()}
       >
@@ -80,6 +80,7 @@ export function ShopClient() {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Name, material, or style…"
+            className="rounded-none border-0 border-b border-border-strong bg-transparent px-0 focus:border-accent focus:ring-0"
           />
         </div>
         <div className="flex flex-col gap-1.5">
@@ -90,7 +91,7 @@ export function ShopClient() {
             id="shop-category"
             value={category}
             onChange={(e) => setCategory(e.target.value)}
-            className="w-full rounded-md border border-border-strong bg-white px-3 py-2 text-sm text-charcoal"
+            className="w-full rounded-none border-0 border-b border-border-strong bg-transparent px-0 py-2 text-sm text-charcoal focus:border-accent focus:outline-none"
           >
             <option value="">All Categories</option>
             {categories.map((c) => (
@@ -106,7 +107,7 @@ export function ShopClient() {
             id="shop-material"
             value={material}
             onChange={(e) => setMaterial(e.target.value)}
-            className="w-full rounded-md border border-border-strong bg-white px-3 py-2 text-sm text-charcoal"
+            className="w-full rounded-none border-0 border-b border-border-strong bg-transparent px-0 py-2 text-sm text-charcoal focus:border-accent focus:outline-none"
           >
             <option value="">All Materials</option>
             {materials.map((m) => (
@@ -122,7 +123,7 @@ export function ShopClient() {
             id="shop-sort"
             value={sort}
             onChange={(e) => setSort(e.target.value)}
-            className="w-full rounded-md border border-border-strong bg-white px-3 py-2 text-sm text-charcoal"
+            className="w-full rounded-none border-0 border-b border-border-strong bg-transparent px-0 py-2 text-sm text-charcoal focus:border-accent focus:outline-none"
           >
             <option value="newest">Newest</option>
             <option value="price_asc">Price: Low to High</option>
@@ -180,7 +181,7 @@ export function ShopClient() {
       ) : (
         <>
           <p className="mb-4 text-sm text-muted">Showing {products.length} handcrafted nameplate(s)</p>
-          <div className="grid grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-3">
+          <div className="grid grid-cols-2 gap-x-3 gap-y-7 sm:gap-x-5 sm:gap-y-9 lg:grid-cols-3 xl:grid-cols-4">
             {products.map((p, index) => (
               <CatalogueReveal key={p.id} index={index}>
                 <ProductCard product={p} />

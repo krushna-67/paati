@@ -1,46 +1,37 @@
 import Link from "next/link";
 import { BRAND_NAME } from "@/lib/config";
-import { queryPublishedProducts } from "@/lib/storefront";
-import { ProductCard } from "@/components/product-card";
-import { CatalogueReveal } from "@/components/catalogue-reveal";
+import { CATEGORY_PREVIEW_IMAGES, PRODUCT_CATEGORIES } from "@/lib/categories";
 
-export const dynamic = "force-dynamic";
-
-export default async function HomePage() {
-  let featured = [] as Awaited<ReturnType<typeof queryPublishedProducts>>;
-  try {
-    if (process.env.DATABASE_URL) {
-      featured = await queryPublishedProducts({ sort: "newest" });
-    }
-  } catch {
-    featured = [];
-  }
-
+export default function HomePage() {
   return (
     <>
-      <section className="px-3 py-4 sm:px-5 sm:py-8 md:py-10">
+      <section className="px-0 py-0">
         <div
-          className="mx-auto max-w-7xl overflow-hidden rounded-lg border border-border bg-cover bg-[position:45%_center] shadow-sm lg:aspect-[16/7] lg:bg-[length:126%_auto] lg:bg-[position:74%_15%]"
+          className="relative mx-auto min-h-[28rem] overflow-hidden bg-cover bg-no-repeat bg-[position:75%_22%] sm:min-h-[34rem] lg:aspect-[16/5] lg:min-h-0 lg:bg-[length:auto_120%] lg:bg-[position:0%_40%]"
           style={{
             backgroundImage:
-              "linear-gradient(90deg, rgba(250,246,239,.04) 0%, rgba(250,246,239,.12) 48%, rgba(250,246,239,.94) 72%, rgba(250,246,239,.98) 100%), url('/images/file_000000009bbc92119ae2d83f76747c7e.png')"
+              "linear-gradient(90deg, rgba(248,246,240,.04) 0%, rgba(248,246,240,.08) 42%, rgba(248,246,240,.78) 68%, rgba(248,246,240,.96) 100%), url('/images/file_000000009bbc92119ae2d83f76747c7e.png')"
           }}
         >
-          <div className="mx-auto grid min-h-[25rem] max-w-6xl grid-cols-1 items-center gap-5 px-3 sm:min-h-[30rem] sm:gap-12 sm:px-8 lg:h-full lg:min-h-0 lg:grid-cols-12">
-            <div className="max-w-xl rounded-xl bg-ivory/90 p-4 shadow-sm backdrop-blur-sm sm:rounded-2xl sm:bg-ivory/85 sm:p-8 lg:col-span-6 lg:col-start-7 lg:bg-transparent lg:p-0 lg:shadow-none lg:backdrop-blur-none">
-              <h1 className="max-w-lg font-sans text-2xl font-semibold leading-tight tracking-tight text-charcoal sm:text-3xl md:text-5xl">
+          <div className="relative mx-auto grid min-h-[28rem] max-w-7xl grid-cols-1 items-center px-5 py-8 sm:min-h-[34rem] sm:px-10 lg:h-full lg:min-h-0 lg:grid-cols-12 lg:px-12 lg:py-12">
+            <div className="max-w-xl rounded-lg bg-ivory/90 p-5 shadow-sm backdrop-blur-sm sm:p-8 lg:col-span-4 lg:col-start-9 lg:rounded-none lg:bg-transparent lg:p-0 lg:shadow-none lg:backdrop-blur-none">
+              <p className="mb-4 text-[10px] font-semibold uppercase tracking-[0.24em] text-brass sm:text-xs">Made for the threshold</p>
+              <h1 className="max-w-lg font-serif text-3xl font-medium leading-[1.12] tracking-tight text-charcoal sm:text-4xl md:text-5xl">
                 The last thing you put. The first thing they see.
               </h1>
+              <p className="mt-4 max-w-md text-sm leading-relaxed text-charcoal-soft sm:text-base">
+                A nameplate that makes coming home feel like yours.
+              </p>
               <div className="mt-5 flex flex-wrap items-center gap-2.5 sm:mt-7 sm:gap-3">
                 <Link
                   href="/shop"
-                  className="inline-flex rounded-md bg-accent px-4 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-accent-hover sm:px-6 sm:py-3 sm:text-sm"
+                  className="inline-flex rounded-sm bg-accent px-5 py-3 text-xs font-semibold uppercase tracking-[0.1em] text-white transition-colors hover:bg-accent-hover sm:px-7 sm:py-3.5 sm:text-sm"
                 >
                   Shop Nameplates
                 </Link>
                 <Link
                   href="/about"
-                  className="hidden rounded-md border border-border-strong bg-surface px-6 py-3 text-sm font-semibold text-charcoal transition-colors hover:bg-ivory-deep sm:inline-flex"
+                  className="hidden rounded-sm border border-border-strong bg-surface/70 px-6 py-3 text-sm font-semibold text-charcoal transition-colors hover:bg-ivory-deep sm:inline-flex"
                 >
                   Our Craft Story
                 </Link>
@@ -50,42 +41,37 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <section className="py-9 sm:py-14 md:py-16">
-        <div className="mx-auto max-w-6xl px-4 sm:px-5">
-          <div className="mb-5 flex flex-wrap items-end justify-between gap-3 sm:mb-8 sm:gap-4">
-            <div>
-              <span className="mb-1 inline-block text-xs font-bold uppercase tracking-[0.14em] text-accent">
-                The Collection
-              </span>
-              <h2 className="font-serif text-2xl font-bold sm:text-3xl">Nameplates for your home</h2>
-              <p className="mt-1.5 text-xs text-muted sm:mt-2 sm:text-sm">Browse our full collection of handcrafted designs.</p>
-            </div>
-            <Link
-              href="/shop"
-              className="inline-flex rounded-md border border-border-strong bg-surface px-3 py-2 text-xs font-semibold hover:bg-ivory-deep sm:px-4 sm:text-sm"
-            >
-              Shop All
-            </Link>
+      <section className="bg-surface py-10 sm:py-14 md:py-16">
+        <div className="mx-auto max-w-none px-4 sm:px-6 lg:px-9">
+          <div className="mb-7 text-center sm:mb-10">
+            <span className="mb-2 inline-block text-[10px] font-semibold uppercase tracking-[0.2em] text-brass sm:text-xs">
+              Find your style
+            </span>
+            <h2 className="font-serif text-2xl font-medium sm:text-3xl">Shop by category</h2>
           </div>
-          {featured.length === 0 ? (
-            <div className="rounded-2xl border border-dashed border-border-strong bg-surface px-6 py-14 text-center">
-              <h3 className="mb-2 font-serif text-xl font-bold">Our collection is being prepared.</h3>
-              <p className="mx-auto mb-5 max-w-md text-sm text-muted">
-                Get in touch and we’ll help you create a nameplate for your home.
-              </p>
-              <Link href="/contact" className="inline-flex rounded-md bg-accent px-5 py-2.5 text-sm font-semibold text-white hover:bg-accent-hover">
-                Request a Custom Design
+          <div className="grid grid-cols-2 gap-2 sm:gap-3 lg:grid-cols-4">
+            {PRODUCT_CATEGORIES.map((category, index) => (
+              <Link
+                key={category}
+                href={`/shop?category=${encodeURIComponent(category)}`}
+                className="group relative isolate flex aspect-[4/5] items-end overflow-hidden bg-ivory-deep"
+              >
+                <span
+                  aria-hidden="true"
+                  className="absolute inset-0 -z-10 bg-cover bg-center transition-transform duration-500 group-hover:scale-105"
+                  style={{ backgroundImage: `url("${CATEGORY_PREVIEW_IMAGES[category]}")` }}
+                />
+                <span className="absolute inset-0 -z-10 bg-gradient-to-t from-black/75 via-black/10 to-transparent" />
+                <span className="absolute left-3 top-3 text-[10px] font-semibold tracking-[0.18em] text-white/80 sm:left-4 sm:top-4 sm:text-xs">
+                  0{index + 1}
+                </span>
+                <span className="flex w-full items-center justify-between gap-2 px-3 pb-3 font-serif text-sm font-medium text-white sm:px-4 sm:pb-4 sm:text-base">
+                  {category}
+                  <span aria-hidden="true" className="text-lg transition-transform group-hover:translate-x-1">→</span>
+                </span>
               </Link>
-            </div>
-          ) : (
-            <div className="grid grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-3">
-              {featured.map((p, index) => (
-                <CatalogueReveal key={p.id} index={index}>
-                  <ProductCard product={p} />
-                </CatalogueReveal>
-              ))}
-            </div>
-          )}
+            ))}
+          </div>
         </div>
       </section>
 
@@ -123,7 +109,7 @@ export default async function HomePage() {
       <section className="border-y border-border bg-ivory-deep py-10 sm:py-16">
         <div className="mx-auto max-w-6xl px-4 sm:px-5">
           <span className="mb-2 inline-block text-xs font-bold uppercase tracking-[0.14em] text-accent">
-            Material Categories
+            Materials
           </span>
           <h2 className="mb-5 font-serif text-2xl font-bold sm:mb-8 sm:text-3xl">
             Chosen for texture, grain &amp; longevity

@@ -7,6 +7,7 @@ import { formatINR, safeImageUrl } from "@/lib/utils";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input, Textarea } from "@/components/ui/input";
+import { PRODUCT_CATEGORIES } from "@/lib/categories";
 
 interface DashboardStats {
   revenue: number;
@@ -94,7 +95,7 @@ export function AdminDashboardClient({
     setProductType(p.productType);
     setSellingPrice(String(p.sellingPrice));
     setDiscountPercentage(String(p.discountPercentage));
-    setCategory(p.category);
+    setCategory(PRODUCT_CATEGORIES.find((item) => item === p.category) ?? "");
     setMaterial(p.material);
     setSize(p.size);
     setFinish(p.finish);
@@ -302,8 +303,16 @@ export function AdminDashboardClient({
                 <Input type="number" min="0" max="100" step="0.5" required value={discountPercentage} onChange={(e) => setDiscountPercentage(e.target.value)} />
               </div>
               <div>
-                <label className="mb-1 block text-xs font-semibold">Category</label>
-                <Input value={category} onChange={(e) => setCategory(e.target.value)} />
+                <label className="mb-1 block text-xs font-semibold">Category *</label>
+                <select
+                  required
+                  value={category}
+                  onChange={(e) => setCategory(e.target.value)}
+                  className="w-full rounded-md border border-border-strong bg-white px-3 py-2 text-sm"
+                >
+                  <option value="" disabled>Choose a category</option>
+                  {PRODUCT_CATEGORIES.map((item) => <option key={item} value={item}>{item}</option>)}
+                </select>
               </div>
               <div>
                 <label className="mb-1 block text-xs font-semibold">Material</label>

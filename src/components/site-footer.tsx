@@ -18,6 +18,7 @@ export function SiteFooter() {
           <ul className="space-y-2 text-sm">
             <li><Link href="/" className="hover:text-[#f3e6cf]">Home</Link></li>
             <li><Link href="/shop" className="hover:text-[#f3e6cf]">Shop All Nameplates</Link></li>
+            <li><Link href="/gallery" className="hover:text-[#f3e6cf]">Gallery</Link></li>
             <li><Link href="/about" className="hover:text-[#f3e6cf]">Our Story &amp; Craft</Link></li>
             <li><Link href="/contact" className="hover:text-[#f3e6cf]">Contact &amp; Enquiries</Link></li>
           </ul>

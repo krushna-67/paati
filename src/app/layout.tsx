@@ -4,6 +4,7 @@ import "./globals.css";
 import { WEBSITE_TITLE } from "@/lib/config";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
+import { WhatsAppFab } from "@/components/whatsapp-fab";
 
 const devanagari = Noto_Sans_Devanagari({
   subsets: ["devanagari", "latin"],
@@ -40,6 +41,7 @@ export default function RootLayout({
           {children}
         </main>
         <SiteFooter />
+        <WhatsAppFab phone={process.env.WHATSAPP_PHONE ?? ""} />
       </body>
     </html>
   );
