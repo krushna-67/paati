@@ -19,7 +19,27 @@ export function SiteHeader() {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
   const [productsOpen, setProductsOpen] = useState(false);
+  const [categories, setCategories] = useState<string[]>([...PRODUCT_CATEGORIES]);
   const [cartCount, setCartCount] = useState(0);
+
+  useEffect(() => {
+    let active = true;
+    fetch("/api/storefront/categories")
+      .then((response) => (response.ok ? response.json() : null))
+      .then((data: { categories?: string[] } | null) => {
+        if (active && data?.categories?.length) setCategories(data.categories);
+      })
+      .catch(() => {});
+    const updateCategories = (event: Event) => {
+      const detail = (event as CustomEvent<string[]>).detail;
+      if (Array.isArray(detail) && detail.length > 0) setCategories(detail);
+    };
+    window.addEventListener("paati:categories-updated", updateCategories);
+    return () => {
+      active = false;
+      window.removeEventListener("paati:categories-updated", updateCategories);
+    };
+  }, []);
 
   useEffect(() => {
     setProductsOpen(false);
@@ -100,10 +120,10 @@ export function SiteHeader() {
               Products <ChevronDown className={cn("h-3.5 w-3.5 transition-transform", productsOpen && "rotate-180")} aria-hidden="true" />
             </button>
             {productsOpen && (
-            <div className="absolute left-1/2 top-full z-50 w-64 -translate-x-1/2 rounded-sm border border-border bg-surface p-2 shadow-lg">
+            <div className="absolute left-1/2 top-full z-50 max-h-[70vh] w-64 -translate-x-1/2 overflow-y-auto rounded-sm border border-border bg-surface p-2 shadow-lg">
               <Link href="/shop" onClick={() => setProductsOpen(false)} className="block rounded-sm px-3 py-2.5 text-sm font-semibold text-charcoal hover:bg-ivory-deep">All Products</Link>
               <div className="my-1 border-t border-border" />
-              {PRODUCT_CATEGORIES.map((category) => (
+              {categories.map((category) => (
                 <Link
                   key={category}
                   href={`/shop?category=${encodeURIComponent(category)}`}
@@ -169,7 +189,7 @@ export function SiteHeader() {
             <Link href="/shop" onClick={() => setMenuOpen(false)} className="border-b border-ivory-deep py-3 text-sm font-medium text-charcoal">
               Products
             </Link>
-            {PRODUCT_CATEGORIES.map((category) => (
+            {categories.map((category) => (
               <Link
                 key={category}
                 href={`/shop?category=${encodeURIComponent(category)}`}

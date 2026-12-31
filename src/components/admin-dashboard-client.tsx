@@ -7,7 +7,6 @@ import { formatINR, safeImageUrl } from "@/lib/utils";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input, Textarea } from "@/components/ui/input";
-import { PRODUCT_CATEGORIES } from "@/lib/categories";
 
 interface DashboardStats {
   revenue: number;
@@ -22,15 +21,21 @@ interface DashboardStats {
 
 export function AdminDashboardClient({
   initialStats,
-  initialProducts
+  initialProducts,
+  initialCategories
 }: {
   initialStats: DashboardStats;
   initialProducts: ProductDTO[];
+  initialCategories: string[];
 }) {
   const router = useRouter();
   const [stats, setStats] = useState(initialStats);
   const [products, setProducts] = useState(initialProducts);
+  const [categories, setCategories] = useState(initialCategories);
   const [showForm, setShowForm] = useState(false);
+  const [showCategoryForm, setShowCategoryForm] = useState(false);
+  const [newCategoryName, setNewCategoryName] = useState("");
+  const [categoryError, setCategoryError] = useState("");
   const [editingId, setEditingId] = useState<number | null>(null);
   const [error, setError] = useState("");
   const [confirmDeleteId, setConfirmDeleteId] = useState<number | null>(null);
@@ -56,14 +61,19 @@ export function AdminDashboardClient({
   const imageInputRef = useRef<HTMLInputElement>(null);
 
   async function refresh() {
-    const [sRes, pRes] = await Promise.all([
+    const [sRes, pRes, cRes] = await Promise.all([
       fetch("/api/admin/stats", { cache: "no-store" }),
-      fetch("/api/admin/products", { cache: "no-store" })
+      fetch("/api/admin/products", { cache: "no-store" }),
+      fetch("/api/admin/categories", { cache: "no-store" })
     ]);
     if (sRes.ok) setStats(await sRes.json());
     if (pRes.ok) {
       const data = (await pRes.json()) as { products: ProductDTO[] };
       setProducts(data.products);
+    }
+    if (cRes.ok) {
+      const data = (await cRes.json()) as { categories: string[] };
+      setCategories(data.categories);
     }
   }
 
@@ -73,7 +83,7 @@ export function AdminDashboardClient({
     setProductType("");
     setSellingPrice("0");
     setDiscountPercentage("0");
-    setCategory("");
+    setCategory(categories[0] ?? "");
     setMaterial("");
     setSize("");
     setFinish("");
@@ -95,7 +105,7 @@ export function AdminDashboardClient({
     setProductType(p.productType);
     setSellingPrice(String(p.sellingPrice));
     setDiscountPercentage(String(p.discountPercentage));
-    setCategory(PRODUCT_CATEGORIES.find((item) => item === p.category) ?? "");
+    setCategory(categories.find((item) => item === p.category) ?? "");
     setMaterial(p.material);
     setSize(p.size);
     setFinish(p.finish);
@@ -223,6 +233,26 @@ export function AdminDashboardClient({
     await refresh();
   }
 
+  async function handleCreateCategory(e: React.FormEvent) {
+    e.preventDefault();
+    setCategoryError("");
+    const res = await fetch("/api/admin/categories", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ name: newCategoryName })
+    });
+    const data = (await res.json()) as { error?: string; category?: { name: string }; categories?: string[] };
+    if (!res.ok) {
+      setCategoryError(data.error || "Unable to add category.");
+      return;
+    }
+    if (data.categories) setCategories(data.categories);
+    if (data.categories) window.dispatchEvent(new CustomEvent("paati:categories-updated", { detail: data.categories }));
+    if (data.category?.name && showForm) setCategory(data.category.name);
+    setNewCategoryName("");
+    setShowCategoryForm(false);
+  }
+
   async function runAction(id: number, action: "publish" | "unpublish" | "archive" | "duplicate") {
     await fetch(`/api/admin/products/${id}/${action}`, { method: "POST" });
     await refresh();
@@ -260,6 +290,7 @@ export function AdminDashboardClient({
           <p className="text-sm text-muted">Live metrics calculated from PostgreSQL records.</p>
         </div>
         <div className="flex gap-2.5">
+          <Button variant="secondary" onClick={() => { setCategoryError(""); setShowCategoryForm((open) => !open); }}>+ Add Category</Button>
           <Button onClick={openCreate}>+ Add Product</Button>
           <Button variant="secondary" onClick={handleLogout}>Sign Out</Button>
         </div>
@@ -273,6 +304,23 @@ export function AdminDashboardClient({
           </div>
         ))}
       </section>
+
+      {showCategoryForm && (
+        <section className="rounded-xl border border-border bg-surface p-5 sm:p-6">
+          <h2 className="mb-1 font-serif text-xl font-bold">Add a product category</h2>
+          <p className="mb-4 text-sm text-muted">New categories become available in the product form, Products menu, filters, and home page category list.</p>
+          {categoryError && <div className="mb-4 rounded-md border border-[#f0b8b3] bg-[#fbe8e6] px-4 py-2.5 text-sm text-danger">{categoryError}</div>}
+          <form onSubmit={handleCreateCategory} className="flex flex-col gap-3 sm:flex-row sm:items-end">
+            <div className="w-full sm:max-w-md">
+              <label htmlFor="new-product-category" className="mb-1 block text-xs font-semibold">Category name *</label>
+              <Input id="new-product-category" required maxLength={80} value={newCategoryName} onChange={(e) => setNewCategoryName(e.target.value)} placeholder="e.g. Brass nameplate" />
+            </div>
+            <Button type="submit">Save Category</Button>
+            <Button type="button" variant="secondary" onClick={() => setShowCategoryForm(false)}>Cancel</Button>
+          </form>
+          <p className="mt-4 text-xs text-muted">Current categories: {categories.join(" · ")}</p>
+        </section>
+      )}
 
       {showForm && (
         <section className="rounded-xl border border-border bg-surface p-6">
@@ -311,7 +359,7 @@ export function AdminDashboardClient({
                   className="w-full rounded-md border border-border-strong bg-white px-3 py-2 text-sm"
                 >
                   <option value="" disabled>Choose a category</option>
-                  {PRODUCT_CATEGORIES.map((item) => <option key={item} value={item}>{item}</option>)}
+                  {categories.map((item) => <option key={item} value={item}>{item}</option>)}
                 </select>
               </div>
               <div>

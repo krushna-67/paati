@@ -27,3 +27,21 @@ body {
   color: var(--color-charcoal);
   font-family: var(--font-sans);
 }
+
+.category-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: #a28a54 transparent;
+}
+
+.category-scroll::-webkit-scrollbar {
+  width: 5px;
+}
+
+.category-scroll::-webkit-scrollbar-thumb {
+  background-color: #a28a54;
+  border-radius: 999px;
+}
+
+.category-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}

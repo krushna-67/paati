@@ -1,6 +1,5 @@
 import { z } from "zod";
 import { isSafeImageUrl } from "./utils";
-import { PRODUCT_CATEGORIES } from "./categories";
 
 export const safeImageUrlSchema = z
   .string()
@@ -22,7 +21,7 @@ export const productInputSchema = z.object({
   sellingPrice: z.coerce.number().finite().min(0, "Selling price must be >= 0."),
   discountPercentage: z.coerce.number().finite().min(0).max(100).default(0),
   description: z.string().trim().max(4000).optional().default(""),
-  category: z.enum(PRODUCT_CATEGORIES, { error: "Choose one of the four product categories." }),
+  category: z.string().trim().min(1, "Choose a product category.").max(100),
   material: z.string().trim().max(100).optional().default(""),
   size: z.string().trim().max(100).optional().default(""),
   finish: z.string().trim().max(100).optional().default(""),
@@ -33,6 +32,10 @@ export const productInputSchema = z.object({
   seoDescription: z.string().trim().max(320).optional().default(""),
   status: productStatusSchema.optional().default("draft"),
   images: z.array(productImageInputSchema).min(1, "At least one product photo is required.").max(20)
+});
+
+export const categoryInputSchema = z.object({
+  name: z.string().trim().min(1, "Category name is required.").max(80)
 });
 
 export const shopQuerySchema = z.object({

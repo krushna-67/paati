@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { BRAND_NAME } from "@/lib/config";
-import { CATEGORY_PREVIEW_IMAGES, PRODUCT_CATEGORIES } from "@/lib/categories";
+import { CategoryShowcase } from "@/components/category-showcase";
 
 export default function HomePage() {
   return (
@@ -41,39 +41,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="bg-surface py-10 sm:py-14 md:py-16">
-        <div className="mx-auto max-w-none px-4 sm:px-6 lg:px-9">
-          <div className="mb-7 text-center sm:mb-10">
-            <span className="mb-2 inline-block text-[10px] font-semibold uppercase tracking-[0.2em] text-brass sm:text-xs">
-              Find your style
-            </span>
-            <h2 className="font-serif text-2xl font-medium sm:text-3xl">Shop by category</h2>
-          </div>
-          <div className="grid grid-cols-2 gap-2 sm:gap-3 lg:grid-cols-4">
-            {PRODUCT_CATEGORIES.map((category, index) => (
-              <Link
-                key={category}
-                href={`/shop?category=${encodeURIComponent(category)}`}
-                className="group relative isolate flex aspect-[4/5] items-end overflow-hidden bg-ivory-deep"
-              >
-                <span
-                  aria-hidden="true"
-                  className="absolute inset-0 -z-10 bg-cover bg-center transition-transform duration-500 group-hover:scale-105"
-                  style={{ backgroundImage: `url("${CATEGORY_PREVIEW_IMAGES[category]}")` }}
-                />
-                <span className="absolute inset-0 -z-10 bg-gradient-to-t from-black/75 via-black/10 to-transparent" />
-                <span className="absolute left-3 top-3 text-[10px] font-semibold tracking-[0.18em] text-white/80 sm:left-4 sm:top-4 sm:text-xs">
-                  0{index + 1}
-                </span>
-                <span className="flex w-full items-center justify-between gap-2 px-3 pb-3 font-serif text-sm font-medium text-white sm:px-4 sm:pb-4 sm:text-base">
-                  {category}
-                  <span aria-hidden="true" className="text-lg transition-transform group-hover:translate-x-1">→</span>
-                </span>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
+      <CategoryShowcase />
 
       <section className="py-10 sm:py-16">
         <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-6 px-4 sm:gap-10 sm:px-5 md:grid-cols-2">

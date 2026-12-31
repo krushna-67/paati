@@ -8,6 +8,7 @@ import { ProductCard } from "@/components/product-card";
 import { CatalogueReveal } from "@/components/catalogue-reveal";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
+import { PRODUCT_CATEGORIES } from "@/lib/categories";
 
 export function ShopClient() {
   const router = useRouter();
@@ -18,7 +19,7 @@ export function ShopClient() {
   const [material, setMaterial] = useState(searchParams.get("material") ?? "");
   const [sort, setSort] = useState(searchParams.get("sort") ?? "newest");
 
-  const [categories, setCategories] = useState<string[]>([]);
+  const [categories, setCategories] = useState<string[]>([...PRODUCT_CATEGORIES]);
   const [materials, setMaterials] = useState<string[]>([]);
   const [products, setProducts] = useState<ProductDTO[]>([]);
   const [loading, setLoading] = useState(true);

@@ -2,6 +2,7 @@ import { redirect } from "next/navigation";
 import { requireAdmin } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { getDashboardStats, toProductDTO } from "@/lib/storefront";
+import { getProductCategories } from "@/lib/category-store";
 import { AdminDashboardClient } from "@/components/admin-dashboard-client";
 
 export const dynamic = "force-dynamic";
@@ -12,12 +13,13 @@ export default async function AdminPage() {
     redirect("/admin/login");
   }
 
-  const [stats, productRows] = await Promise.all([
+  const [stats, productRows, categories] = await Promise.all([
     getDashboardStats(),
     prisma.product.findMany({
       include: { images: { orderBy: { sortOrder: "asc" } } },
       orderBy: { id: "desc" }
-    })
+    }),
+    getProductCategories()
   ]);
 
   return (
@@ -25,6 +27,7 @@ export default async function AdminPage() {
       <AdminDashboardClient
         initialStats={stats}
         initialProducts={productRows.map(toProductDTO)}
+        initialCategories={categories}
       />
     </div>
   );

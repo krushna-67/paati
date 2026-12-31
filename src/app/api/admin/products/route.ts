@@ -4,6 +4,7 @@ import { requireAdmin } from "@/lib/auth";
 import { verifySameOrigin } from "@/lib/csrf";
 import { productInputSchema } from "@/lib/validate";
 import { toProductDTO } from "@/lib/storefront";
+import { getProductCategories } from "@/lib/category-store";
 
 export async function GET() {
   const admin = await requireAdmin();
@@ -36,6 +37,9 @@ export async function POST(request: Request) {
         { error: parsed.error.issues[0]?.message || "Invalid product input." },
         { status: 400 }
       );
+    }
+    if (!(await getProductCategories()).includes(parsed.data.category)) {
+      return NextResponse.json({ error: "Choose an existing product category." }, { status: 400 });
     }
 
     const { images, ...fields } = parsed.data;
